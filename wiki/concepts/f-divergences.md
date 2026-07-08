@@ -3,7 +3,7 @@ type: concept
 flagged-updated: true
 tags: [cs236, gans, information-theory, generative-models]
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-08
 sources: ["[[5.2.1-Training-with-f-Divergences-notes]]"]
 ---
 
@@ -15,7 +15,7 @@ Generalises the specific JSD result of [[generative-adversarial-networks]] into 
 
 $$D_f(p\|q) = \mathbb E_{x\sim q}\left[f\left(\frac{p(x)}{q(x)}\right)\right]$$
 
-with $f$ convex, lower-semicontinuous, and $f(1)=0$. Sample-weight by $q$, score the local density ratio with the convex penalty $f$, average. The choice of $f$ is a dial for *which kinds of disagreement* get punished hardest.
+with $f$ convex, lower-semicontinuous, and $f(1)=0$. In words: at each point ask "how many times more probable does reality make this than the model does?" (the ratio $p/q$; $1$ = perfect agreement), pass that through a convex penalty $f$ that punishes deviation from $1$, and average under the model. The choice of $f$ is a dial for *which kinds of disagreement* get punished hardest — e.g. under-covering real data vs hallucinating things reality never produces.
 
 ## Why it's a valid divergence
 

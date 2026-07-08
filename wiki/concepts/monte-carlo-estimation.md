@@ -3,7 +3,7 @@ type: concept
 flagged-updated: true
 tags: [cs236, foundations, optimization, generative-models]
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-08
 sources: ["[[2.2.2-Monte-Carlo-Estimation-and-Training-notes]]"]
 ---
 
@@ -13,7 +13,7 @@ How [[kl-divergence-and-mle|maximum likelihood]] actually gets computed and opti
 
 ## The Monte Carlo estimator
 
-To estimate $\mu=\mathbb E_{x\sim p}[g(x)]$ from $T$ i.i.d. samples: $\hat g_T = \frac1T\sum_t g(x^{(t)})$. Three properties, all provable from first principles: **unbiased** ($\mathbb E[\hat g_T]=\mu$, by linearity of expectation), **variance $\propto 1/T$** ($\mathrm{Var}(\hat g_T)=\sigma_g^2/T$ for independent samples — doubling samples halves variance), **consistent** (converges to $\mu$ as $T\to\infty$, the law of large numbers).
+Polling logic: to know a population's average, you don't survey everyone — a random sample's average is a good stand-in, and more samples make it better. To estimate $\mu=\mathbb E_{x\sim p}[g(x)]$ from $T$ i.i.d. samples: $\hat g_T = \frac1T\sum_t g(x^{(t)})$. Three properties, all provable from first principles: **unbiased** ($\mathbb E[\hat g_T]=\mu$, by linearity of expectation), **variance $\propto 1/T$** ($\mathrm{Var}(\hat g_T)=\sigma_g^2/T$ for independent samples — doubling samples halves variance), **consistent** (converges to $\mu$ as $T\to\infty$, the law of large numbers).
 
 ## Layer 1: estimating the expected log-likelihood
 

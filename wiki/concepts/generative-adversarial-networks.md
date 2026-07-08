@@ -3,7 +3,7 @@ type: concept
 flagged-updated: true
 tags: [cs236, gans, generative-models]
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-08
 sources: ["[[5.1.2-Generative-Adversarial-Networks-notes]]"]
 ---
 
@@ -21,7 +21,7 @@ Same sample-then-transform pattern as a [[normalizing-flows|flow]], but $G_\thet
 
 $$\min_\theta \max_\phi V(G_\theta, D_\phi) = \mathbb E_{x\sim p_{\text{data}}}[\log D_\phi(x)] + \mathbb E_{z\sim p(z)}[\log(1-D_\phi(G_\theta(z)))]$$
 
-Discriminator climbs $V$ (sharpen the detective); generator descends the *same* $V$ (fool it) — only the second term depends on $\theta$. No separate generator loss is invented; one shared scoreboard, opposite directions.
+Discriminator climbs $V$ (sharpen the detective); generator descends the *same* $V$ (fool it) — only the second term depends on $\theta$. No separate generator loss is invented; one shared scoreboard, opposite directions — counterfeiter and detective locked in an arms race, each forced to improve because the other does.
 
 ## What the generator is really minimising: JSD
 

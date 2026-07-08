@@ -3,7 +3,7 @@ type: concept
 flagged-updated: true
 tags: [cs236, variational-inference, generative-models]
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-08
 sources: ["[[3.2.3-Variational-Inference-with-Evidence-Lower-Bound-ELBO-notes]]"]
 ---
 
@@ -17,7 +17,7 @@ By the ELBO's tightness identity ([[elbo]]), with $\theta, x$ fixed:
 
 $$\arg\max_\phi \mathcal L(x;\theta,q_\phi) \;=\; \arg\min_\phi \mathrm{KL}\big(q_\phi(z)\,\|\,p_\theta(z\mid x)\big)$$
 
-— maximising the bound *is* finding the best-in-family approximation to the intractable posterior. If the family doesn't contain the true posterior (e.g. unimodal Gaussian approximating a bimodal posterior), the KL floor is strictly positive — irreducible slack.
+— maximising the bound *is* finding the best-in-family approximation to the intractable posterior. ("Variational" is the historical word for optimising over functions/distributions rather than plain numbers.) If the family doesn't contain the true posterior (e.g. unimodal Gaussian approximating a bimodal posterior), the KL floor is strictly positive — irreducible slack.
 
 ## Per-data-point variational parameters
 

@@ -3,7 +3,7 @@ type: entity
 flagged-updated: true
 tags: [cs236, gans, generative-models, optimal-transport]
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-08
 sources: ["[[5.2.3-Wasserstein-GAN-WGAN-notes]]"]
 ---
 
@@ -17,7 +17,7 @@ The **Wasserstein / Earth-Mover distance** is the minimum cost of reshaping one 
 
 $$W(p,q) = \inf_{\gamma\in\Pi(p,q)} \mathbb E_{(x,y)\sim\gamma}[|x-y|]$$
 
-where $\Pi(p,q)$ is the set of joint distributions ("transport plans") with marginals $p$ and $q$. Unlike KL/JSD, $W$ varies *smoothly* with the gap between disjoint distributions — for two spikes at $0$ and $\theta$, $W=|\theta|$, giving gradient $\mathrm{sign}(\theta)$ everywhere, versus KL/JSD's flat zero-gradient plateau.
+where $\Pi(p,q)$ is the set of joint distributions ("transport plans" — schedules saying which bit of pile $p$ goes to which spot of pile $q$) with marginals $p$ and $q$; the $\inf$ picks the laziest possible schedule. Unlike KL/JSD, $W$ varies *smoothly* with the gap between disjoint distributions — for two spikes at $0$ and $\theta$, $W=|\theta|$, giving gradient $\mathrm{sign}(\theta)$ everywhere, versus KL/JSD's flat zero-gradient plateau.
 
 ## The dual: Kantorovich–Rubinstein
 

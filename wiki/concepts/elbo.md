@@ -3,7 +3,7 @@ type: concept
 flagged-updated: true
 tags: [cs236, variational-inference, generative-models, foundations]
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-08
 sources: ["[[3.2.2-Variational-Inference-and-Learning-notes]]", "[[3.2.3-Variational-Inference-with-Evidence-Lower-Bound-ELBO-notes]]"]
 ---
 
@@ -21,7 +21,7 @@ $$p_\theta(x) = \mathbb E_{z\sim q}\!\left[\frac{p_\theta(x,z)}{q(z)}\right]$$
 
 $$\boxed{\mathcal L(x;\theta,q) := \mathbb E_{z\sim q}\!\left[\log\frac{p_\theta(x,z)}{q(z)}\right] \le \log p_\theta(x)}$$
 
-The bound holds for **any** $q$; a bad $q$ gives a loose bound, a good one a tight one. Crucially it's tractable: sample $z\sim q$, evaluate $\log p_\theta(x,z) = \log p(z)+\log p_\theta(x\mid z)$ (closed form) and $\log q(z)$ (we chose $q$), subtract, backpropagate — no integral.
+Jensen in words: for a concave function like $\log$, the log of an average is always ≥ the average of the logs — so swapping them (which makes everything computable) yields a guaranteed *underestimate* of the true log-likelihood. Underestimates are safe to maximise: pushing the floor up pushes the true value up with it. The bound holds for **any** $q$ ("any way of guessing which hidden causes explain $x$"); a bad $q$ gives a loose bound, a good one a tight one. Crucially it's tractable: sample $z\sim q$, evaluate $\log p_\theta(x,z) = \log p(z)+\log p_\theta(x\mid z)$ (closed form) and $\log q(z)$ (we chose $q$), subtract, backpropagate — no integral.
 
 ## Derivation 2 — the entropy form
 
@@ -37,7 +37,7 @@ Since [[kl-divergence-and-mle|KL]] $\ge 0$ with equality iff the arguments match
 
 ## Why no easy upper bound
 
-A lower bound is easy: sampled $z$'s prove there's *at least* this much probability mass. An upper bound needs to certify no unseen $z$ contributes more — Monte Carlo can never rule that out. Upper bounds exist (CUBO, $\chi^2$-divergence bounds) but are high-variance and rarely used; the asymmetry is why the entire toolkit is lower-bound-based.
+A lower bound is easy: every sampled $z$ is *evidence found* — proof there's at least this much probability mass. An upper bound needs to certify that no unseen $z$ contributes more — like proving a lake contains no fish by catching a few; sampling can never rule out what it hasn't visited. Upper bounds exist (CUBO, $\chi^2$-divergence bounds) but are high-variance and rarely used; the asymmetry is why the entire toolkit is lower-bound-based.
 
 ## Connection to EM
 

@@ -3,7 +3,7 @@ type: concept
 flagged-updated: true
 tags: [cs236, normalizing-flows, generative-models]
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-08
 sources: ["[[4.1.2-Flow-Model-Learning-and-Inference-notes]]"]
 ---
 
@@ -17,7 +17,7 @@ By [[change-of-variables]], the marginal is exact and closed-form — no ELBO, n
 
 $$\log p_\theta(\mathbf x) = \log p_Z(f_\theta^{-1}(\mathbf x)) + \log\left|\det J_{f_\theta^{-1}}(\mathbf x)\right|$$
 
-The cost: $\dim(z)=\dim(x)$ exactly, so a flow's "latent" is a change of coordinates, not a compressed code (contrast the [[variational-autoencoders|VAE]], which typically has $d_z\ll d_x$).
+Plain reading: to score an image, run it *backward* to the unique noise vector that would have produced it, score that noise under the simple base distribution, then correct for how much the map stretched or squeezed probability mass on the way (the log-determinant term). No integral over hidden causes, because invertibility means each image has exactly one cause. The cost: $\dim(z)=\dim(x)$ exactly, so a flow's "latent" is a change of coordinates, not a compressed code (contrast the [[variational-autoencoders|VAE]], which typically has $d_z\ll d_x$).
 
 ## Composition — the source of flexibility
 

@@ -3,13 +3,13 @@ type: concept
 flagged-updated: true
 tags: [cs236, variational-inference, generative-models, gradient-estimation]
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-08
 sources: ["[[3.2.4-Reparameterization-and-Amortized-Inference-notes]]"]
 ---
 
 # Reparameterisation Trick
 
-Solves the gradient problem left over from [[variational-inference]]: $\nabla_\theta\mathcal L$ is easy (θ only lives in the integrand of the [[elbo|ELBO]]), but $\nabla_\phi\mathcal L$ is hard, because $\phi$ lives **both** in the integrand ($\log q_\phi(z)$) and in the sampling measure $q_\phi$ itself — so the standard "gradient of expectation = expectation of gradient" swap fails ([[3.2.4-Reparameterization-and-Amortized-Inference-notes]]).
+Solves the gradient problem left over from [[variational-inference]]: $\nabla_\theta\mathcal L$ is easy (θ only lives in the integrand of the [[elbo|ELBO]]), but $\nabla_\phi\mathcal L$ is hard, because $\phi$ lives **both** in the integrand ($\log q_\phi(z)$) and in the sampling measure $q_\phi$ itself — so the standard "gradient of expectation = expectation of gradient" swap fails ([[3.2.4-Reparameterization-and-Amortized-Inference-notes]]). The intuitive obstacle: you can't backprop through a dice roll — the sampling step severs the differentiable path from the knobs $\phi$ to the loss.
 
 ## The fix
 
@@ -21,7 +21,7 @@ Now the measure ($p(\varepsilon)$) is fixed and $\phi$-free, so the gradient sli
 
 $$\nabla_\phi\,\mathbb E_{z\sim q_\phi}[r(z)] = \mathbb E_{\varepsilon\sim p(\varepsilon)}[\nabla_\phi\, r(g_\phi(\varepsilon))]$$
 
-The single-sample Monte Carlo estimator of this is unbiased and low-variance — autograd handles the rest via the chain rule.
+The single-sample Monte Carlo estimator of this is unbiased and low-variance — autograd handles the rest via the chain rule. In words: instead of letting the knobs control *the dice*, roll fixed dice first and let the knobs control *what you do with the roll* — randomness becomes a plain input, and the knobs-to-output path is ordinary differentiable arithmetic.
 
 ## Gaussian special case
 

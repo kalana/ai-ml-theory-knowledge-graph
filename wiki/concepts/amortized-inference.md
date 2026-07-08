@@ -3,7 +3,7 @@ type: concept
 flagged-updated: true
 tags: [cs236, variational-inference, generative-models]
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-08
 sources: ["[[3.2.4-Reparameterization-and-Amortized-Inference-notes]]"]
 ---
 
@@ -15,7 +15,7 @@ The fix for [[variational-inference]]'s scalability wall: replace the per-data-p
 
 $$q_\phi(z\mid x) = q\big(z;\,f_\phi(x)\big) = \mathcal N\big(z;\,\mu_\phi(x),\,\mathrm{diag}(\sigma_\phi^2(x))\big)$$
 
-(Standard notational overload: $\phi$ now denotes *encoder weights*, not per-point variational parameters.) Inference on any $x$ — training or test — is one forward pass, not an optimisation.
+(Standard notational overload: $\phi$ now denotes *encoder weights*, not per-point variational parameters.) Inference on any $x$ — training or test — is one forward pass, not an optimisation. "Amortised" in the accounting sense: pay the inference cost once, up front, in the encoder's weights, instead of re-solving an optimisation for every data point forever after.
 
 ## The full VAE training algorithm
 

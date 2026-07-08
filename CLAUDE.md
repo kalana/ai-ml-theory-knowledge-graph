@@ -86,6 +86,16 @@ status: active | paused | completed
 - Whenever an ingest or graph refresh **creates a new concept/entity node or updates an existing one's content**, the LLM sets `flagged-updated: true` on that node. The human clears the flag after reviewing the changes.
 - `wiki/reading-status.md` lists sources by status and flagged nodes via Dataview queries — no manual maintenance needed, but schema changes must be reflected there.
 
+### Writing style — first-principles, plain language
+
+The human's maths (stats, algebra, calculus) is rusty. All wiki content — lecture pages, concepts, entities, syntheses — must be comprehensible without heavy maths, while losing **no** technical content, citations, or wikilinks. Rules:
+
+- **Every non-trivial formula gets a plain-English reading** immediately after it ("In words: …" / "Plain reading: …") — what the symbols are *saying*, not just what they are.
+- **Explain from first principles**: don't assume the reader remembers what a Jacobian, KL divergence, or expectation is; give a one-line grounding at first use on a page.
+- **Use short running examples and analogies** where they genuinely aid comprehension. Reuse the vault's established analogy vocabulary rather than inventing rivals: cake = partition function/normalisation; terrain + uphill arrows = density + score; rubber sheet = contrastive divergence; compass = score inside samplers; desert-between-towns = untrained low-density regions; sculptor's coarse-to-fine chisels = noise schedule/annealing; ink in water = forward SDE; dough stretching = change of variables; counterfeiter vs detective = GAN; earth-moving piles = Wasserstein; Morse code = likelihood-as-compression; polling = Monte Carlo.
+- **Stay concise**: intuition supplements the maths, never replaces it, and never balloons a page — target roughly the existing page length (+~50% at most). No essay-length digressions.
+- When revising existing pages, keep the current tone and summaries; *add* explanation rather than rewrite for its own sake.
+
 - Claims in wiki pages cite their source page: `([[wiki/sources/attention-is-all-you-need]])`.
 - When new information contradicts an existing claim, don't silently overwrite — note the contradiction explicitly with both sources and dates.
 - Keep pages focused. When a page grows lengthy or starts covering multiple distinct aspects, split it: create sub-concept pages for each aspect, keep the parent as an overview that links to its children, update all backlinks to point at the most specific page, and set `flagged-updated: true` on every page touched. Splits happen during ingest or refresh whenever noticed — don't wait to be asked.
@@ -102,7 +112,7 @@ When the user drops a source in `raw/` and says to ingest it:
 1. Read the source fully (view referenced images in `raw/assets/` separately if present).
 2. Discuss key takeaways with the user briefly.
 3. Write a summary page in `wiki/sources/` with `status: to-read`. If the source page already exists with `skimmed`/`digested`, keep the human's status unchanged.
-4. Create/update relevant entity and concept pages (a single source may touch 10+ pages). Set `flagged-updated: true` on every node created or content-updated.
+4. Create/update relevant entity and concept pages (a single source may touch 10+ pages). Follow the **Writing style** conventions — plain-English readings after formulas, first-principles grounding, established analogies. Set `flagged-updated: true` on every node created or content-updated.
 5. If the material relates to an `active` project in `wiki/projects/`, cross-link it from the project page and flag the project.
 6. Update `index.md`.
 7. Append to `log.md`: `## [YYYY-MM-DD] ingest | Source Title` (and prune entries older than 3 months).
@@ -121,7 +131,7 @@ The log never grows beyond 3 months: on any operation that touches `log.md`, REM
 On request, health-check the wiki: contradictions between pages, stale claims, orphan pages, concepts mentioned but lacking pages, missing cross-references, data gaps worth a web search. Report findings, fix approved items, log: `## [YYYY-MM-DD] lint | summary`.
 
 ### Course lecture ingest
-Lecture transcripts/notes go in `raw/<course>/` (e.g. `raw/cs236/`, `raw/cs221/`) and are kept there permanently, then: create `wiki/courses/<course>/<course>-lecture-NN.md`, extract concepts into `wiki/concepts/` (shared with research track), update index and log. Both the raw notes and the lecture pages are graph-hidden (see Graph visibility) but referenced via wikilinks from concept pages.
+Lecture transcripts/notes go in `raw/<course>/` (e.g. `raw/cs236/`, `raw/cs221/`) and are kept there permanently, then: create `wiki/courses/<course>/<course>-lecture-NN.md`, extract concepts into `wiki/concepts/` (shared with research track), update index and log. Lecture and concept pages follow the **Writing style** conventions — mathematical content must carry plain-English readings and first-principles explanations alongside the formalism. Both the raw notes and the lecture pages are graph-hidden (see Graph visibility) but referenced via wikilinks from concept pages.
 
 ## Ground rules
 

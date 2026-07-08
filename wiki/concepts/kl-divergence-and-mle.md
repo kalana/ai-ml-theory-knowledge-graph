@@ -3,7 +3,7 @@ type: concept
 flagged-updated: true
 tags: [cs236, information-theory, generative-models, foundations]
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-08
 sources: ["[[2.2.1-KL-Divergence-and-Maximum-Likelihood-notes]]"]
 ---
 
@@ -15,6 +15,8 @@ The training-objective foundation for every likelihood-based generative model in
 
 $$\mathrm{KL}(p\|q) = \mathbb E_{x\sim p}\Big[\log\frac{p(x)}{q(x)}\Big] \ge 0, \quad =0 \iff p=q.$$
 
+Plain reading: draw a typical example from reality $p$, compare how probable *reality* thought it was vs how probable *the model* thought it was, take the log-gap, average. If the model consistently under-rates the things that actually happen, KL is large; if it matches reality's odds everywhere, KL is zero.
+
 Proved non-negative via Jensen's inequality ($\log$ concave): $-\mathrm{KL}(p\|q) = \mathbb E_p[\log(q/p)] \le \log\mathbb E_p[q/p] = \log\sum_x q(x) = \log 1 = 0$. **Not a metric** — asymmetric, no triangle inequality — but still a valid divergence. (Note the double-bar $\|$ notation flags a divergence, distinct from the single-bar $\mid$ of a conditional probability — see [[math-notation-and-foundations]] for this and other recurring notational conventions.)
 
 ## The compression interpretation
@@ -25,7 +27,7 @@ $\mathrm{KL}(p\|q) = H(p,q) - H(p)$ (cross-entropy minus entropy): the *extra* b
 
 $$\arg\min_\theta \mathrm{KL}(p_{\text{data}}\|p_\theta) = \arg\min_\theta\big[-H(p_{\text{data}}) - \mathbb E_{p_{\text{data}}}[\log p_\theta(x)]\big] = \arg\max_\theta \mathbb E_{p_{\text{data}}}[\log p_\theta(x)],$$
 
-since $-H(p_{\text{data}})$ doesn't depend on $\theta$. Approximating the expectation with the sample mean over the training set (see [[monte-carlo-estimation]]) gives the **maximum likelihood estimator**:
+since $-H(p_{\text{data}})$ doesn't depend on $\theta$ — the "how inherently unpredictable is reality" term is a fixed offset we can't change, so minimising the gap to reality reduces to just "make the model assign high log-probability to real data." Approximating the expectation with the sample mean over the training set (see [[monte-carlo-estimation]]) gives the **maximum likelihood estimator**:
 
 $$\theta^\star_{\text{MLE}} = \arg\max_\theta \frac1N\sum_j \log p_\theta(x^{(j)}).$$
 

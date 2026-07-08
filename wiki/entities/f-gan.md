@@ -3,7 +3,7 @@ type: entity
 flagged-updated: true
 tags: [cs236, gans, generative-models]
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-08
 sources: ["[[5.2.2-f-GAN-Towards-Variational-Divergence-Minimization-notes]]"]
 ---
 
@@ -13,7 +13,7 @@ Breaks through the [[f-divergences]] obstruction (the uncomputable density ratio
 
 ## The Fenchel conjugate trick
 
-Every convex $f$ equals the upper envelope of its own tangent lines (its biconjugate $f^{**}=f$). Substituting this into $D_f$ pulls the density ratio *outside* the nonlinear $f$ into a linear position:
+Every convex $f$ equals the upper envelope of its own tangent lines (its biconjugate $f^{**}=f$) — picture a convex bowl exactly traced out by the family of straight lines touching it from below. Substituting "the curve = a maximisation over lines" into $D_f$ pulls the density ratio *outside* the nonlinear $f$ into a **linear** position — and a linear-in-ratio expectation is harmless: $\mathbb E_q[t(x)\,p/q] = \mathbb E_p[t(x)]$, the unknown densities cancel into a plain average over real samples:
 
 $$D_f(p\|q) = \mathbb E_{x\sim q}\left[\sup_t\left(\frac{p(x)}{q(x)}t - f^*(t)\right)\right]$$
 
