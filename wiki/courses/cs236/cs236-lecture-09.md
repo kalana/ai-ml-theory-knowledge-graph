@@ -1,0 +1,32 @@
+---
+type: lecture
+status: to-read
+tags: [cs236, diffusion, variational-autoencoders, sde, generative-models]
+created: 2026-07-05
+updated: 2026-07-08
+sources: ["[[9.1.1-Diffusion-Models-as-Score-Based-Models-and-Hierarchical-VAEs-notes]]", "[[9.1.2-Diffusion-Models-as-Flow-Models-Part-I-notes]]", "[[9.1.3-Diffusion-Models-as-Flow-Models-Part-II-notes]]", "[[9.1.4-Efficient-Sampling-Strategies-notes]]", "[[9.1.5-Conditional-Generation-notes]]"]
+---
+
+# CS236 Lecture 9 — The Diffusion-Model Unification
+
+Covers Module 9.1: **9.1.1** Diffusion as Score-Based Models & Hierarchical VAEs, **9.1.2–9.1.3** Diffusion as Flow Models (Parts I & II), **9.1.4** Efficient Sampling Strategies, **9.1.5** Conditional Generation. This is the grand synthesis lecture: every model family and training trick from modules 3, 4, 6, and 7 turns out to be one object viewed from different angles — the same trained network *is* a VAE, a score model, and a flow, depending on how you use it — and the module ends with the exact mechanism (guidance) that makes text-to-image models controllable.
+
+## 9.1.1 — Diffusion = hierarchical VAE = denoising score matching
+
+Recall the [[variational-autoencoders|VAE]] recipe: an *encoder* squashes data into a latent code, a *decoder* reconstructs it, both learned. [[diffusion-as-hierarchical-vae|DDPM]] is a VAE with a stack of latents (one per noise level) whose encoder is **frozen** to "add a bit of Gaussian noise at each step" — zero learnable parameters. That sounds like a downgrade, but buys two things: no encoder to train, and a closed-form shortcut to jump straight to any noise level $t$ (adding Gaussian noise $t$ times = adding one bigger Gaussian noise once, since sums of Gaussians are Gaussian). All learning goes into the decoder, which must undo one small noising step at a time; since the exact reverse kernel is unknown, approximate it with a small Gaussian per step — exactly the VAE move. Parameterise that decoder as "predict the noise that was added," and the [[elbo|ELBO]] training objective **collapses algebraically into [[denoising-score-matching]]** — the two schools were never rivals: DDPM's ancestral sampler ("undo one noise step at a time") and NCSN's annealed Langevin are the same trained network, sampled two different ways.
+
+## 9.1.2–9.1.3 — Diffusion = continuous normalising flow
+
+Taking the discrete step count to infinity recovers the [[score-based-sde|forward/reverse SDE]] of 7.2.4. The [[diffusion-probability-flow-ode|probability flow ODE]] — a noise-free companion process producing the same distribution at every time — is deterministic and smooth, so each starting noise vector maps to exactly one image and back: an invertible map, i.e. a [[normalizing-flows|normalising flow]]. That unlocks **exact log-likelihoods** via the continuous [[change-of-variables]] formula. Intuition for why change-of-variables appears: an invertible map stretches and squeezes probability mass like dough, and to know the density at the output you track how much local volume changed along the way; in continuous time this bookkeeping is an integral of a cheap trace rather than an expensive determinant. Oddity: the model is trained by score matching, not MLE, yet achieves state-of-the-art likelihoods — resolved because score matching *is* an ELBO in disguise, tight in the continuous-time limit. Sampling trade-off: the SDE path (noisy) is **self-correcting** — random kicks re-explore and wash out score errors — while the ODE path is faster and gives exact likelihoods but follows one rigid trajectory, so errors from an imperfect score compound.
+
+## 9.1.4 — From 1000 steps to 1
+
+A vanilla diffusion sampler needs ~1000 network calls per image. [[efficient-diffusion-sampling|Efficient sampling]] attacks this from every side: **DDIM** rides the deterministic ODE with coarse steps (~30–50 suffice — like taking a highway with few, large, well-aimed steps instead of a random stroll); **higher-order solvers** (Heun) aim each step better by also looking at where the arrow *will* point; **parallel-in-time** methods guess the whole trajectory and refine all steps at once; **progressive distillation** trains a student to do in one step what the teacher does in two, halving repeatedly; **consistency models** train a network to jump from any point on the trajectory straight to the endpoint — one step total. Orthogonally, **latent diffusion** (Stable Diffusion) shrinks the *space* instead of the step count: a pre-trained autoencoder compresses images ~48×, diffusion runs entirely in that small latent space, and the diffusion model itself serves as the (only) real prior over latents.
+
+## 9.1.5 — Making it controllable
+
+[[diffusion-guidance|Conditional generation]]: we have $p(x)$ (a generator) and want $p(x\mid y)$ ("images *of a corgi*"). Bayes' rule says $p(x\mid y)\propto p(x)\,p(y\mid x)$ — reweight the generator by how strongly a classifier believes each image shows $y$ — but the normaliser is intractable. The escape is the module's oldest trick: take $\nabla_x\log$ of both sides and the normaliser vanishes (it doesn't depend on $x$) — the same hatch that let [[score-matching]] and [[noise-contrastive-estimation]] sidestep the EBM [[partition-function]]. So the conditional score = unconditional score + classifier input-gradient. **Classifier guidance** implements exactly that, steering a frozen generator with an off-the-shelf classifier's gradient ("nudge the image in the direction that makes 'corgi' more probable"). **Classifier-free guidance** removes the classifier: train one diffusion model both with and without the caption (randomly dropping it), and use the *difference* between conditional and unconditional scores as the steering direction — amplified by a guidance scale $w$ that trades prompt-adherence against diversity ("exaggerate whatever the caption changes"). This is the mechanism inside every modern text-to-image system.
+
+## Where this leads
+
+One trained score network $s_\theta(x,t)$ is simultaneously: a hierarchical VAE decoder, a noise-conditional score model sampled by Langevin, and a continuous normalising flow with exact likelihoods — four inference-time uses (DDPM, Langevin/SDE, ODE, likelihood evaluation) of one training run. Efficient sampling and guidance are the two levers that turned this unification into production text-to-image systems (Stable Diffusion, Imagen, DALL·E, Sora).
