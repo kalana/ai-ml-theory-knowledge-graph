@@ -30,6 +30,6 @@ Guiding motto (inverted Feynman): *"What I understand, I can create"* — sample
 | [[energy-based-models\|Energy-based]] | hard (partition fn) | hard | $p_\theta(x) \propto e^{-E_\theta(x)}$ |
 | Score/diffusion (see [[score-based-models]], [[diffusion-as-hierarchical-vae]]) | indirect | moderate | learn $\nabla_x \log p(x)$, reverse noising |
 
-No family supports all inference tasks efficiently — these trade-offs are the course's central narrative ([[cs236-lecture-01]]).
+No family supports all inference tasks efficiently — these trade-offs are the course's central narrative ([[cs236-lecture-01]]). For a bird's-eye comparison of all families across sampling / likelihood / quality / stability — organised around the uncomputable normaliser $Z$ — see the synthesis [[generative-model-families-(synth)]].
 
 A model is both a distribution (mathematical object) and a neural network (the machinery that parameterises it). See [[generative-vs-discriminative]] for the contrast with models of $p(Y \mid X)$ only, and [[conditional-generation]] for how a *conditioned* generator $p(x\mid y)$ turns one shared model into a many-category (or text-driven) generator.

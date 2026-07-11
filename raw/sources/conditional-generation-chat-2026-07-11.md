@@ -1,7 +1,11 @@
 ---
 type: source
-status: to-read
-tags: [conditional-generation, generative-models, diffusion, chat]
+status: done
+tags:
+  - conditional-generation
+  - generative-models
+  - diffusion
+  - chat
 created: 2026-07-11
 updated: 2026-07-11
 sources: []

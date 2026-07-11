@@ -2,7 +2,7 @@
 type: listing
 tags: [meta, reading-status]
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-11
 ---
 
 # Reading Status
@@ -33,7 +33,7 @@ SORT status ASC, updated DESC
 
 ```dataview
 TABLE created AS "Ingested"
-FROM "wiki/sources" OR "wiki/courses"
+FROM "raw/sources" OR "wiki/courses"
 WHERE status = "to-read"
 SORT created DESC
 ```
@@ -42,7 +42,7 @@ SORT created DESC
 
 ```dataview
 TABLE updated AS "Last updated"
-FROM "wiki/sources" OR "wiki/courses"
+FROM "raw/sources" OR "wiki/courses"
 WHERE status = "skimmed"
 SORT updated DESC
 ```
@@ -51,7 +51,7 @@ SORT updated DESC
 
 ```dataview
 TABLE updated AS "Last updated"
-FROM "wiki/sources" OR "wiki/courses"
+FROM "raw/sources" OR "wiki/courses"
 WHERE status = "digested"
 SORT updated DESC
 ```
@@ -60,6 +60,6 @@ SORT updated DESC
 
 ```dataview
 LIST
-FROM "wiki/sources" OR "wiki/courses"
+FROM "raw/sources" OR "wiki/courses"
 WHERE !status
 ```

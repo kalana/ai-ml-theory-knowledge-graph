@@ -13,11 +13,11 @@ Course concepts and research concepts share one concept namespace — a paper ab
 ## Directory layout
 
 ```
-raw/                  # Immutable sources. LLM reads, NEVER modifies.
+raw/                  # Source layer — graph-hidden. Original materials are immutable (LLM reads, NEVER modifies); sources/ is the one LLM-writable subfolder.
   assets/             # Images downloaded by Obsidian Web Clipper
-  <course>/           # One folder per course (cs236/, cs221/, cs224n/, ...): raw notes as x.x.x-Title-notes.md
-wiki/                 # LLM-owned. All generated pages live here.
-  sources/            # One summary page per ingested source (carries reading status)
+  <course>/           # One folder per course (cs236/, cs221/, cs224n/, ...): raw notes as x.x.x-Title-notes.md — immutable
+  sources/            # One summary page per ingested source (carries reading status) — LLM-written, graph-hidden
+wiki/                 # LLM-owned, graph-visible knowledge layer. Generated pages live here.
   entities/           # Models, labs, people, benchmarks, tools
   concepts/           # Techniques, ideas, theory (shared by both tracks)
   courses/            # Per-course folders; pages are course-prefixed, e.g. courses/cs236/cs236-lecture-05.md
@@ -34,13 +34,13 @@ Lecture pages are **course-prefixed** to keep wikilinks unambiguous across cours
 
 ### Graph visibility
 
-`raw/`, `wiki/courses/`, and metadata files (`CLAUDE.md`, `index.md`, `log.md`, `wiki/reading-status.md`) are hidden from Obsidian's global graph via the exclusion filter in `.obsidian/graph.json`:
+`raw/` (which includes `raw/sources/` and all `raw/<course>/` notes), `wiki/courses/`, and metadata files (`CLAUDE.md`, `index.md`, `log.md`, `wiki/reading-status.md`) are hidden from Obsidian's global graph via the exclusion filter in `.obsidian/graph.json`:
 
 ```
 -path:"raw" -path:"wiki/courses" -path:"CLAUDE.md" -path:"index.md" -path:"log.md" -path:"wiki/reading-status.md"
 ```
 
-They remain fully linkable and appear in backlinks and local graphs. Preserve this filter — if graph settings are regenerated, restore it (note: Obsidian overwrites `graph.json` while running, so edit it only when Obsidian is closed). New folders holding raw or lecture material, and new metadata files, should be added to the filter.
+The single `-path:"raw"` clause covers everything under `raw/` — so **source summary pages (`raw/sources/`) are graph-hidden by living there**; no separate filter clause is needed for them. Source nodes remain fully linkable and appear in backlinks and local graphs (only the *global* graph hides them). Preserve this filter — if graph settings are regenerated, restore it (note: Obsidian overwrites `graph.json` while running, so edit it only when Obsidian is closed). New folders holding raw, source, or lecture material, and new metadata files, should be added to the filter.
 
 ## Conventions
 
@@ -96,7 +96,7 @@ The human's maths (stats, algebra, calculus) is rusty. All wiki content — lect
 - **Stay concise**: intuition supplements the maths, never replaces it, and never balloons a page — target roughly the existing page length (+~50% at most). No essay-length digressions.
 - When revising existing pages, keep the current tone and summaries; *add* explanation rather than rewrite for its own sake.
 
-- Claims in wiki pages cite their source page: `([[wiki/sources/attention-is-all-you-need]])`.
+- Claims in wiki pages cite their source page: `([[attention-is-all-you-need]])` (source pages live in `raw/sources/`; cite by bare filename — Obsidian resolves it regardless of folder).
 - When new information contradicts an existing claim, don't silently overwrite — note the contradiction explicitly with both sources and dates.
 - Keep pages focused. When a page grows lengthy or starts covering multiple distinct aspects, split it: create sub-concept pages for each aspect, keep the parent as an overview that links to its children, update all backlinks to point at the most specific page, and set `flagged-updated: true` on every page touched. Splits happen during ingest or refresh whenever noticed — don't wait to be asked.
 
@@ -111,7 +111,7 @@ Two Claude skills are the canonical entry points for vault operations:
 When the user drops a source in `raw/` and says to ingest it:
 1. Read the source fully (view referenced images in `raw/assets/` separately if present).
 2. Discuss key takeaways with the user briefly.
-3. Write a summary page in `wiki/sources/` with `status: to-read`. If the source page already exists with `skimmed`/`digested`, keep the human's status unchanged.
+3. Write a summary page in `raw/sources/` with `status: to-read` (source pages are graph-hidden — see Graph visibility). If the source page already exists with `skimmed`/`digested`, keep the human's status unchanged.
 4. Create/update relevant entity and concept pages (a single source may touch 10+ pages). Follow the **Writing style** conventions — plain-English readings after formulas, first-principles grounding, established analogies. Set `flagged-updated: true` on every node created or content-updated.
 5. If the material relates to an `active` project in `wiki/projects/`, cross-link it from the project page and flag the project.
 6. Update `index.md`.
@@ -135,7 +135,7 @@ Lecture transcripts/notes go in `raw/<course>/` (e.g. `raw/cs236/`, `raw/cs221/`
 
 ## Ground rules
 
-- Never modify anything in `raw/`.
+- Never modify original materials in `raw/` (`raw/assets/`, `raw/<course>/`). The one exception is `raw/sources/`, which the LLM owns and maintains (source summary pages).
 - Never advance a source's reading `status` — only the human marks `skimmed`/`digested`. The LLM only sets `to-read` (sources) and `flagged-updated` (concepts/entities); only the human clears flags.
 - Never delete wiki pages without asking.
 - Update `index.md` and `log.md` on every operation that changes the wiki.

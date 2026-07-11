@@ -2,6 +2,7 @@
 type: index
 updated: 2026-07-11
 
+
 ---
 
 # Index
@@ -75,6 +76,8 @@ Catalog of every wiki page. Updated on every ingest.
 - [[concrete-score]] — finite-difference analogue of the score; ratio table $p(y)/p(x)$ over one-token edits; score entropy → denoising score entropy
 - [[discrete-diffusion-sampling]] — forward/reverse continuous-time Markov chains; rate matrices; reverse rate = concrete score × forward rate; $\tau$-leaping; infilling
 - [[discrete-diffusion-likelihood-bound]] — denoising score entropy reweighted = diffusion ELBO = perplexity upper bound; forward-KL/leakage subtlety
+- [[flow-matching]] — **(beyond CS236)** velocity-field regression onto straight noise→data paths; unifies flows + diffusion; powers SD3/Flux/Movie Gen
+- [[diffusion-language-models]] — **(beyond CS236)** SEDD scaled to production (Mercury, Gemini Diffusion, LLaDA); parallel unmasking vs left-to-right; infilling; latency wins
 
 ## Entities
 
@@ -93,9 +96,10 @@ Catalog of every wiki page. Updated on every ingest.
 
 ## Sources
 
-- [[conditional-generation-chat-2026-07-11]] — chat walkthrough: why generative models learn $p(x\mid y)$ not $p(x)$; digested into [[conditional-generation]]
+Source summary pages live in `raw/sources/` and are **graph-hidden** (linkable, but excluded from the global graph); course notes are catalogued under Courses, raw files under `raw/cs236/`.
 
-*(course notes are catalogued under Courses; raw files live in `raw/cs236/`)*
+- [[conditional-generation-chat-2026-07-11]] — chat walkthrough: why generative models learn $p(x\mid y)$ not $p(x)$; digested into [[conditional-generation]]
+- [[genmodel-families-map-chat-2026-07-11]] — study summary of Modules 6–10 as five strategies for taming $p(x)$; digested into [[generative-model-families-(synth)]]
 
 
 ## Courses
@@ -119,4 +123,4 @@ Catalog of every wiki page. Updated on every ingest.
 
 ## Syntheses
 
-*(none yet)*
+- [[generative-model-families-(synth)]] — bird's-eye comparison of all **seven** generative families (autoregressive, VAE, flows, GANs, EBMs, score, diffusion) across sampling / likelihood / quality / stability; organised around the villain $Z$; three-wishes framing, mermaid map, trade-off table, one-line mnemonics; plus a "Beyond CS236" modern-landscape section (flow matching, consistency/distillation, latent diffusion + DiT, diffusion LLMs, tokenised AR image gen, hybrids, SSMs)

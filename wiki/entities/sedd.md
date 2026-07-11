@@ -3,7 +3,7 @@ type: entity
 flagged-updated: true
 tags: [cs236, discrete-data, diffusion, language-models]
 created: 2026-07-08
-updated: 2026-07-08
+updated: 2026-07-11
 sources: ["[[10.1.2-Score-Matching-on-Discrete-Spaces-notes]]", "[[10.1.3-Sampling-notes]]", "[[10.1.4-Evaluating-Likelihood-notes]]"]
 ---
 
@@ -25,4 +25,6 @@ Lou, Meng & Ermon (2024) — the model assembled from the three pieces built acr
 
 Sampling and likelihood both route through the matrix exponential of the forward rate matrix $Q$; for a full ~50,000-token vocabulary that exponential is only tractable for structured choices of $Q$ (uniform or absorbing/MASK) with closed-form exponentials. The absorbing/MASK variant empirically gives better perplexity than uniform corruption, because masked intermediate sequences stay on the data manifold ("it was the MASK of times" is still sensible) while uniformly-corrupted intermediates are nonsense.
 
-Related: [[concrete-score]], [[discrete-diffusion-sampling]], [[discrete-diffusion-likelihood-bound]], [[discrete-generative-modeling]], [[diffusion-as-hierarchical-vae]], [[autoregressive-models]].
+**Legacy (beyond CS236):** SEDD's recipe was scaled into production-grade [[diffusion-language-models]] (Mercury, Gemini Diffusion, LLaDA) in 2025–26 — it is the direct academic ancestor of that line.
+
+Related: [[concrete-score]], [[discrete-diffusion-sampling]], [[discrete-diffusion-likelihood-bound]], [[discrete-generative-modeling]], [[diffusion-as-hierarchical-vae]], [[autoregressive-models]], [[diffusion-language-models]].
