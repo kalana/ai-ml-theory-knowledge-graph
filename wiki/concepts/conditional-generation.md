@@ -46,7 +46,7 @@ The valleys aren't independent: they share the same underlying network and the s
 
 ## Where this sits across the model families
 
-- **[[variational-autoencoders|VAE]] / [[generative-adversarial-networks|GAN]]:** conditional variants simply concatenate $y$ into the generator/encoder input — cVAE, cGAN.
+- **[[variational-autoencoders|VAE]] / [[generative-adversarial-networks|GAN]]:** conditional variants simply concatenate $y$ into the generator/encoder input — cVAE, cGAN. (A cGAN's discriminator can fold in $y$ more principledly than concatenation — see [[projection-discriminator]].)
 - **Diffusion:** the basis of **[[diffusion-guidance|classifier-free guidance]]** — train one denoiser both with $y$ and with a null token, then at sampling time push harder along the direction $y$ implies.
 - **[[energy-based-models|EBM]] / [[score-based-models|score-based]]:** conditioning means walking downhill (via [[langevin-dynamics|Langevin]]-style sampling, following the [[score-function|score]] as a compass) on the *slice* of the energy landscape selected by $y$, rather than the whole thing.
 

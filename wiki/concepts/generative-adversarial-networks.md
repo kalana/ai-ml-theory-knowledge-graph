@@ -4,7 +4,7 @@ flagged-updated: true
 tags: [cs236, gans, generative-models]
 created: 2026-07-05
 updated: 2026-07-11
-sources: ["[[5.1.2-Generative-Adversarial-Networks-notes]]", "[[conditional-generation-chat-2026-07-11]]"]
+sources: ["[[5.1.2-Generative-Adversarial-Networks-notes]]", "[[conditional-generation-chat-2026-07-11]]", "[[xcs236-ta-notes-flows-gans-2026-07-11]]"]
 ---
 
 # Generative Adversarial Networks (GANs)
@@ -35,6 +35,8 @@ The **Jensen–Shannon divergence** is non-negative, zero iff $p_\theta=p_{\text
 
 **No stopping criterion:** two players moving a shared objective in opposite directions typically oscillate rather than converge; you eyeball samples rather than watch a loss curve. **Mode collapse:** JSD is mode-*seeking* — the generator can score well by nailing one mode convincingly and ignoring the rest, unlike KL/MLE's mode-*covering* behaviour (infinite penalty for assigning zero probability to any real data point). **Vanishing gradients early in training:** $D_\phi(G_\theta(z))\approx 0$ gives $\log(1-D_\phi)$ a nearly flat gradient; the standard fix is the **non-saturating loss** — have the generator maximise $\log D_\phi(G_\theta(z))$ instead of minimising $\log(1-D_\phi(G_\theta(z)))$, same fixed point, healthier gradients.
 
+There are actually **two distinct** vanishing-gradient failures here, and the non-saturating loss fixes only the first. (1) *Loss saturation* — the flat gradient of $\log(1-D_\phi)$ when $D_\phi(G_\theta(z))\approx0$; caused by the *form* of the loss, and cured by switching to $\log D_\phi$. (2) *The JSD-constant problem* — when $p_{\text{data}}$ and $p_\theta$ have **disjoint support** (the norm early in high-dimensional training), JSD is pinned at $\log 2$ regardless of how far apart they are, so its gradient is zero everywhere. This is a property of the *divergence*, not the loss form, and the non-saturating loss does nothing for it — fixing it needs a different geometry entirely (see [[wasserstein-gan]]).
+
 ## Payoffs
 
 Architectural freedom (no invertibility, no autoregressive ordering, no tractable ELBO) and single-forward-pass sampling (no autoregressive crawl). The trade-off against likelihood-based models is exactly [[likelihood-vs-sample-quality]]'s theme, now made concrete with a real training algorithm.
@@ -43,6 +45,6 @@ Architectural freedom (no invertibility, no autoregressive ordering, no tractabl
 
 JSD was just *one* choice of divergence — see [[f-divergences]] for the general family and the f-GAN that trains against any of them, and [[wasserstein-gan]] for stepping outside the f-divergence family entirely to fix the vanishing-gradient problem on disjoint supports. [[bigan]] adds the missing $x\to z$ inference direction that GANs lack by construction.
 
-A **conditional GAN** concatenates a condition $y$ into the generator (and discriminator) input, letting one adversarial model cover many categories — the GAN instance of the general [[conditional-generation]] paradigm.
+A **conditional GAN** concatenates a condition $y$ into the generator (and discriminator) input, letting one adversarial model cover many categories — the GAN instance of the general [[conditional-generation]] paradigm. The discriminator can use $y$ more principledly than plain concatenation via a [[projection-discriminator]].
 
-Related: [[two-sample-tests]], [[likelihood-vs-sample-quality]], [[f-divergences]], [[wasserstein-gan]], [[bigan]], [[conditional-generation]].
+Related: [[two-sample-tests]], [[likelihood-vs-sample-quality]], [[f-divergences]], [[wasserstein-gan]], [[bigan]], [[conditional-generation]], [[projection-discriminator]].

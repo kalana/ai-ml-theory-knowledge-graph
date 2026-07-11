@@ -57,6 +57,8 @@ Catalog of every wiki page. Updated on every ingest.
 - [[efficient-diffusion-sampling]] — DDIM, higher-order/parallel solvers, progressive distillation, consistency models, latent diffusion
 - [[diffusion-guidance]] — Bayes' rule + vanishing normaliser; classifier guidance; classifier-free guidance; guidance scale
 - [[conditional-generation]] — the $p(x\mid y)$ paradigm; one shared landscape, $y$ as selector; class-embedding vs caption cross-attention; $p(x)\to p(x\mid y)\to$ text; feature sharing = generalisation; cVAE/cGAN/guidance/EBM unification
+- [[projection-discriminator]] — theoretically-optimal conditional-GAN discriminator $y^\top(A\varphi(x)+b)$; why label-concatenation is naive; one-hot selects a class-specific linear projection of image features
+- [[diffusion-inpainting]] — replacement method: re-impose the (noised-to-timestep-$t$) known pixels at every reverse step so the model's fill stays coherent; mask-blend, seam-avoidance tip, photo-layers analogy
 - [[causal-masking]] — the "no peeking" invariant unifying MADE, causal attention, and masked convolutions
 - [[self-attention]] — query/key/value soft lookup; causal mask; parallel training vs. sequential RNNs
 - [[kl-divergence-and-mle]] — forward KL = MLE = compression; mode-covering vs. mode-seeking; forward vs. reverse KL
@@ -100,6 +102,8 @@ Source summary pages live in `raw/sources/` and are **graph-hidden** (linkable, 
 
 - [[conditional-generation-chat-2026-07-11]] — chat walkthrough: why generative models learn $p(x\mid y)$ not $p(x)$; digested into [[conditional-generation]]
 - [[genmodel-families-map-chat-2026-07-11]] — study summary of Modules 6–10 as five strategies for taming $p(x)$; digested into [[generative-model-families-(synth)]]
+- [[xcs236-ta-notes-flows-gans-2026-07-11]] — TA practical study notes (flows & GANs); net-new: [[projection-discriminator]], two-vanishing-gradient-problems note
+- [[xcs236-ta-notes-score-diffusion-2026-07-11]] — TA practical study notes (score & diffusion); net-new: [[diffusion-inpainting]], the DDPM↔DDIM $\eta$ continuum
 
 
 ## Courses

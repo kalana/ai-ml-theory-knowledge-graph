@@ -16,7 +16,7 @@ A bird's-eye comparison of **all seven** deep generative families from CS236 (Mo
 No family wins all three at once — the trade-offs below are the whole story:
 
 1. **Sampling** — can I *quickly* produce a new sample?
-2. **Likelihood** — can I ask "how real is *this* $x$?" and get a number? (see [[density-estimation-evaluation]])
+2. **Likelihood** — can I ask "how real is *this* $x$?" and get a number? ([[density-estimation-evaluation]])
 3. **Stability & quality** — is training well-behaved, and do samples look good? (see [[likelihood-vs-sample-quality]], [[sample-quality-metrics]])
 
 ## The thread: the villain is $Z$
@@ -44,11 +44,17 @@ Plain reading: autoregressive models never face the monster whole — the [[chai
 Each is a one-line pointer plus its running-example flavour — full detail on the linked page.
 
 - **[[autoregressive-models|Autoregressive]] (M1–2)** — write the joint as a product of next-given-past conditionals ([[chain-rule-of-probability]]) and let one shared network predict each piece; like telling a story one word at a time, always conditioned on everything so far. **Exact** likelihood (multiply the conditionals), best-in-class on discrete data ([[discrete-generative-modeling]]); sampling is sequential and therefore slow ([[ancestral-sampling]]). The lineage runs [[fvsbn|FVSBN]] → [[nade|NADE]] → [[made|MADE]] → [[pixelrnn-pixelcnn|PixelCNN]] → Transformers. GPT-style LLMs are *literally* this family: chain rule with [[self-attention|causally-masked attention]] as the conditional. (The **Transformer** itself is an *architecture*, not a family — it can serve autoregression, diffusion ([[sedd|SEDD]]), or any other objective.)
+
 - **[[variational-autoencoders|VAEs]] (M3)** — posit a hidden cause $z$ (a compact "gene code"), decode it to data, and train by maximising the [[elbo|ELBO]] — a tractable floor under the true log-likelihood — with the [[reparameterization-trick]] and an [[amortized-inference|amortised encoder]]. An *infinite mixture of Gaussians*: flexible, fast to sample, and it gives you a usable latent space; the price is that the likelihood is only ever **bounded**, and samples historically come out blurrier than GANs' ([[vae-autoencoder-perspective]]).
+
 - **[[normalizing-flows|Flows]] (M6)** — knead simple Gaussian noise into data through a *reversible* map, tracking how much it stretches space ([[change-of-variables]]; the vault's *dough-stretching*). Determinant kept cheap by coupling-layer design ([[nice-real-nvp|RealNVP]]) or triangular autoregressive structure ([[maf-iaf|MAF/IAF]]). Gives **exact** $p(x)$ and fast sampling; expressiveness limited by the reversibility straitjacket (and $\dim(z) = \dim(x)$ — no compression).
+
 - **[[generative-adversarial-networks|GANs]] (M7)** — a forger (generator) and a detective (discriminator) train each other until fakes pass 50/50; keep the forger ([[two-sample-tests]]). **Likelihood-free**: never touches $p(x)$. Stunning quality, fast one-shot sampling, but unstable and prone to **mode collapse** ([[wasserstein-gan|Wasserstein GAN]] smooths the critic to help; [[f-gan]] generalises the objective to any [[f-divergences|f-divergence]]).
+
 - **[[energy-based-models|EBMs]] (M8)** — score every image by *energy* ($p(x)\propto e^{-E(x)}$); low energy = realistic = a valley to roll into. Train by [[contrastive-divergence]] ("make reality cheap, fantasies expensive"), sample by [[langevin-dynamics]] (roll downhill + jitter). Maximally flexible net; slow finicky [[markov-chain-monte-carlo|MCMC]] sampling; likelihood only known **up to $Z$**.
+
 - **[[score-based-models|Score-based]] (M9)** — skip the map, learn only the **[[score-function|score]]** $\nabla_x\log p(x)$ (which way is uphill), so $\log Z$ drops out. Trained by [[denoising-score-matching|denoising]] — a net that removes noise is secretly learning the score. High quality, more stable than GANs; naive Langevin sampling fails in low-density regions ([[naive-langevin-failure-modes]]), fixed by noise-conditioning ([[noise-conditional-score-networks|NCSN]]).
+
 - **[[diffusion-as-hierarchical-vae|Diffusion]] (M9–10)** — destroy data into noise step-by-step (free, no learning), then learn to **reverse one tiny step** ("predict the noise"). The *ink-in-water run backwards*; each reverse step follows the score at that noise level, so **diffusion = score-based across a noise schedule** — and simultaneously a hierarchical VAE whose ELBO collapses to denoising score matching. State-of-the-art quality for images/video/audio and stable training; sampling natively slow (hundreds of steps, though [[efficient-diffusion-sampling|fast variants]] cut this to a handful), and the [[diffusion-probability-flow-ode|probability flow ODE]] even recovers *exact* likelihoods when you're willing to pay for them. Underlies Stable Diffusion, DALL·E 2/3, and Midjourney; its discrete cousin ([[discrete-diffusion-sampling]], [[sedd|SEDD]]) grew into today's [[diffusion-language-models]].
 
 ## The trade-off table

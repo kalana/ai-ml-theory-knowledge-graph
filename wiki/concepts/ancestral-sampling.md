@@ -1,10 +1,14 @@
 ---
 type: concept
-flagged-updated: true
-tags: [sampling, inference, cs236]
+flagged-updated: false
+tags:
+  - sampling
+  - inference
+  - cs236
 created: 2026-07-05
 updated: 2026-07-05
-sources: ["[[cs236-lecture-01]]"]
+sources:
+  - "[[cs236-lecture-01]]"
 ---
 
 # Ancestral Sampling
