@@ -15,7 +15,9 @@ Catalog of every wiki page. Updated on every ingest.
 
 ## Concepts
 
-- [[math-notation-and-foundations]] — eigenvectors/eigenvalues, derivatives as linear approximation & gradient-descent analogy, convexity/Jensen's inequality, notation glossary (φ/θ, `|` vs `‖`, Π, p-hat)
+- [[math-notation-and-foundations]] — maths *theory/intuition*: eigenvectors/eigenvalues, derivatives as linear approximation & gradient-descent analogy, function signatures, convexity/Jensen's inequality, reading the Normal distribution aloud
+- [[math-symbols-reference]] — the maths *lookup index*: every symbol with "how to read it aloud" (pronunciations) + meaning, grouped tables (algebra/logic/calculus/probability), Greek-letter guide, acronyms, and the prose notation glossary (φ/θ, `|` vs `‖`, p-hat, posterior, latent)
+- [[math-linear-algebra-foundations]] — linear-algebra mechanics: dot/inner product, projections, basis & span, matrices as maps, determinant/inverse, change of basis, orthonormal bases & Gram–Schmidt, eigen-decomposition, PageRank/power method
 - [[generative-models]] — what a generative model is; three pillars (representation, learning, inference); family taxonomy and trade-offs
 - [[curse-of-dimensionality]] — exponential state spaces, parameter-count progression, why structure is mandatory
 - [[chain-rule-of-probability]] — universal joint decomposition; no savings alone; foundation of autoregressive models
@@ -104,6 +106,8 @@ Source summary pages live in `raw/sources/` and are **graph-hidden** (linkable, 
 - [[genmodel-families-map-chat-2026-07-11]] — study summary of Modules 6–10 as five strategies for taming $p(x)$; digested into [[generative-model-families-(synth)]]
 - [[xcs236-ta-notes-flows-gans-2026-07-11]] — TA practical study notes (flows & GANs); net-new: [[projection-discriminator]], two-vanishing-gradient-problems note
 - [[xcs236-ta-notes-score-diffusion-2026-07-11]] — TA practical study notes (score & diffusion); net-new: [[diffusion-inpainting]], the DDPM↔DDIM $\eta$ continuum
+- [[mml-table-of-symbols-2026-07-11]] — MML Table of Symbols & Acronyms (pasted image); digested into [[math-symbols-reference]]
+- [[mml-linear-algebra-formula-sheet-2026-07-11]] — MML linear-algebra formula sheet; digested into [[math-linear-algebra-foundations]]
 
 
 ## Courses

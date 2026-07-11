@@ -3,13 +3,13 @@ type: concept
 flagged-updated: true
 tags: [foundations, mathematics, notation]
 created: 2026-07-06
-updated: 2026-07-06
+updated: 2026-07-11
 sources: []
 ---
 
 # Math & Notation Foundations
 
-A running reference for the prerequisite mathematics and notational conventions used throughout this vault — eigenvectors, derivatives-as-linear-approximation, function signatures, convexity, and the recurring symbol conventions (φ/θ, `|` vs `||`, Π, $\hat p$). Distilled from Kalana's personal math-fundamentals notes (the source documents were discarded at his request; this page is the durable record).
+Worked **explanations** of the prerequisite mathematics used throughout this vault — eigenvectors, derivatives-as-linear-approximation, function signatures, convexity, and how to *read the Normal distribution aloud*. This is the maths **theory/intuition** page; for a symbol-by-symbol lookup with pronunciations see [[math-symbols-reference]], and for linear-algebra mechanics see [[math-linear-algebra-foundations]]. (All maths pages share the `math-` filename prefix.) Distilled from Kalana's personal math-fundamentals notes (the source documents were discarded at his request; this page is the durable record).
 
 ## Vectors and dimensionality
 
@@ -23,7 +23,7 @@ $$Av = \lambda v$$
 
 The **eigenvalue** $\lambda$ is the scaling factor: $\lambda=2$ doubles the vector's length, $\lambda=-1$ reverses it, $\lambda=0.5$ shrinks it by half. 
 
-Eigenvectors/eigenvalues reveal the dominant directions and underlying structure of a linear transformation — relevant wherever a covariance matrix shows up (the Gaussian components of [[gaussian-mixture-models]] and the [[variational-autoencoders|VAE]] decoder's $\Sigma_\theta(z)$) and wherever a network's Lipschitz constant is controlled by bounding its weight matrices' largest singular value (spectral normalisation, mentioned as a [[wasserstein-gan|WGAN]] stabiliser alongside the gradient penalty).
+Eigenvectors/eigenvalues reveal the dominant directions and underlying structure of a linear transformation (the mechanics — characteristic equation, Gram–Schmidt, change of basis — are in [[math-linear-algebra-foundations]]) — relevant wherever a covariance matrix shows up (the Gaussian components of [[gaussian-mixture-models]] and the [[variational-autoencoders|VAE]] decoder's $\Sigma_\theta(z)$) and wherever a network's Lipschitz constant is controlled by bounding its weight matrices' largest singular value (spectral normalisation, mentioned as a [[wasserstein-gan|WGAN]] stabiliser alongside the gradient penalty).
 
 ## Derivatives as local linear approximation
 
@@ -58,23 +58,36 @@ A **convex** function curves upward like a cup — a straight line between any t
 
 Same inequality, opposite curvature, two different proofs in the vault — worth remembering as one shape with two mirror-image uses.
 
-## Notation glossary
+## Reading the Normal (Gaussian) distribution
 
-- **Single `|` vs double `||`.** $p(z\mid x)$ (single bar) is a **conditional probability**. $\mathrm{KL}(p\,\|\,q)$ (double bar) is a **divergence** — a distance-like measure between two distributions, not a probability. Easy to conflate visually; they mean structurally different things.
+The most common distribution in the vault. Its symbol is $\mathcal N$ — a script ("calligraphic") capital N — pronounced simply **"N"**, or read out as **"normal distribution"** or **"Gaussian"** (Gaussian ≈ "GOW-see-un", after the mathematician Carl Friedrich Gauss). All three names mean the same thing.
 
-- **Chain-rule factorisation notation.** $p(z,x) = p(z\mid x)p(x)$: "how likely $x$ is overall, times how likely $z$ is once $x$ is known" — multiplying gives the joint probability of both together. See [[chain-rule-of-probability]].
+A statement like
 
-- **$\hat p(x,y)$** ("p-hat") — the **empirical distribution**: the actual observed frequencies in a finite dataset, standing in for the true (unknown) $p_{\text{data}}$ wherever training has to approximate an expectation by a sample average (see [[monte-carlo-estimation]]).
+$$p(x) = \mathcal N(x \mid \mu, \sigma^2)$$
 
-- **$\Pi$** (capital pi) — the product symbol, "multiply a sequence of things together," the multiplicative sibling of $\sum$. Used throughout for factorised distributions, e.g. [[autoregressive-models|$p_\theta(x)=\prod_i p_\theta(x_i\mid x_{<i})$]].
+is read aloud as **"p of x equals N of x given mu and sigma squared"**, or more explicitly **"p of x follows a normal distribution with mean mu and variance sigma squared."** It is *not* a multiplication — $\mathcal N(\cdots)$ is shorthand for "plug these parameters into the bell-curve formula below."
 
-- **$\phi$ vs $\theta$ convention.** Deep generative models consistently use $\theta$ for **generative/decoder** parameters and $\phi$ for **inference/encoder** (or discriminator/critic) parameters: $p_\theta(x\mid z)$ is the decoder, $q_\phi(z\mid x)$ the encoder (see [[amortized-inference]], [[vae-autoencoder-perspective]]); the same $\phi$ is reused for the discriminator/critic in [[generative-adversarial-networks|GANs]] and [[wasserstein-gan|WGAN]]. Two different roles, one letter, always disambiguated by context.
+**The bar `|` here does *not* mean conditional probability.** Inside $\mathcal N(x \mid \mu,\sigma^2)$ the bar merely separates the variable $x$ (left) from the distribution's parameters $\mu,\sigma^2$ (right); read it as **"with parameters"**, not "given". (Contrast the *same* symbol in $p(z\mid x)$, which genuinely *is* a conditional — see the `|` entry in [[math-symbols-reference]].)
 
-- **Posterior probability** — the updated probability of a hypothesis after conditioning on observed data, e.g. $p(z\mid x)$ read as "which latent explains this observation" (see the [[gaussian-mixture-models|responsibility]] in GMM and the true posterior [[elbo]] tries to approximate).
+The formula the symbol stands for:
 
-- **Variance** — how much a single variable spreads around its mean. 
-- **Covariance** — how two variables move together. Both appear as the entries of the covariance matrix $\Sigma$ parameterising every Gaussian in the vault (see [[continuous-random-variables]], [[gaussian-mixture-models]]).
+$$\mathcal N(x\mid\mu,\sigma^2)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right).$$
 
-- **Latent variable** — a variable that exists in the model's structure but is never directly observed in the data; see [[latent-variable-models]] for the full treatment.
+In words: the height of the bell curve at $x$ is largest when $x$ sits at the centre $\mu$ (so the $(x-\mu)^2$ gap is zero) and falls off smoothly the further $x$ strays; $\sigma^2$ sets how wide the bell is, and the $1/\sqrt{2\pi\sigma^2}$ out front is just the normaliser that makes the whole curve integrate to 1.
 
-Related: [[elbo]], [[f-divergences]], [[monte-carlo-estimation]], [[chain-rule-of-probability]], [[latent-variable-models]].
+Symbol by symbol, with how to say each:
+
+- $\mathcal N$ — "N" / "normal" / "Gaussian": the distribution itself.
+- $x$ — "x": the value where the density is evaluated.
+- $\mu$ — "**mew**" (Greek letter *mu*): the **mean**, the centre of the bell curve.
+- $\sigma^2$ — "**sigma squared**" (Greek *sigma*): the **variance**, how spread out the curve is. $\sigma$ on its own ("sigma") is the **standard deviation** — the square root of the variance.
+- $\exp(\cdot)$ — "exp of" / "e to the": the exponential function.
+
+This notation is everywhere in probability, statistics, machine learning, and deep generative models — every Gaussian in the vault ([[continuous-random-variables]], [[gaussian-mixture-models]], the [[variational-autoencoders|VAE]] decoder's $\mathcal N(\mu_\theta(z),\Sigma)$, the forward noising of [[diffusion-as-hierarchical-vae|diffusion]]) is an instance of it. You will see it throughout courses like Stanford CS236.
+
+## Symbol lookups & pronunciations live in the reference index
+
+The per-symbol pronunciation table (Greek letters, operators) and the prose notation glossary (`|` vs `||`, the $\phi$/$\theta$ convention, $\hat p$, posterior, variance/covariance, latent) now live in the dedicated lookup node **[[math-symbols-reference]]** — so all "what does this symbol mean and how do I say it" questions have one home. This page keeps the *worked explanations*; the reference keeps the *lookups*.
+
+Related: [[math-symbols-reference]], [[math-linear-algebra-foundations]], [[elbo]], [[f-divergences]], [[monte-carlo-estimation]], [[chain-rule-of-probability]], [[latent-variable-models]].
