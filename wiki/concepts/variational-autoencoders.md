@@ -3,8 +3,8 @@ type: concept
 flagged-updated: true
 tags: [latent-variables, generative-models, vae, cs236]
 created: 2026-07-05
-updated: 2026-07-05
-sources: ["[[cs236-lecture-01]]", "[[3.2.1-VAEs-notes]]", "[[3.2.5-VAE-Autoencoder-Perspective-notes]]"]
+updated: 2026-07-11
+sources: ["[[cs236-lecture-01]]", "[[3.2.1-VAEs-notes]]", "[[3.2.5-VAE-Autoencoder-Perspective-notes]]", "[[conditional-generation-chat-2026-07-11]]"]
 ---
 
 # Variational Autoencoders (VAE)
@@ -35,3 +35,5 @@ The marginal integral has no closed form, scales as $\Theta(N^{d_z})$ under naiv
 Fitting a VAE by [[kl-divergence-and-mle|maximum likelihood]] runs straight into the intractable marginal above. The fix is the **Evidence Lower Bound** — see [[elbo]] for the derivation, [[variational-inference]] for how the proposal distribution is chosen and why it must be *amortised*, [[reparameterization-trick]] for how gradients flow through a stochastic sample, and [[vae-autoencoder-perspective]] for the resulting reconstruction-plus-regulariser training objective (and its failure modes, e.g. posterior collapse).
 
 **Forward pointer:** [[diffusion-as-hierarchical-vae|diffusion models are a hierarchical VAE]] with this exact prior/decoder structure repeated across many timesteps, but with the encoder frozen to fixed Gaussian noising rather than learned. [[normalizing-flows|Normalizing flows]] are the limiting case where the stochastic decoder collapses to a deterministic invertible map — the ELBO becomes exact, at the cost of losing compression ($\dim(z)=\dim(x)$).
+
+A **conditional VAE** simply concatenates a condition $y$ into the encoder/decoder inputs — the VAE instance of the general [[conditional-generation]] paradigm ($p(x\mid y)$ with $y$ as a selector).

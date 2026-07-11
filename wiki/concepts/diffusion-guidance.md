@@ -3,13 +3,13 @@ type: concept
 flagged-updated: true
 tags: [cs236, diffusion, conditional-generation, energy-based-models]
 created: 2026-07-05
-updated: 2026-07-08
-sources: ["[[9.1.5-Conditional-Generation-notes]]"]
+updated: 2026-07-11
+sources: ["[[9.1.5-Conditional-Generation-notes]]", "[[conditional-generation-chat-2026-07-11]]"]
 ---
 
 # Conditional Generation: Classifier & Classifier-Free Guidance
 
-How to steer a diffusion model toward $p(x\mid y)$ (image given caption/class/sketch) rather than the unconditional $p(x)$ ([[9.1.5-Conditional-Generation-notes]]). Two routes: **train conditionally from scratch** (feed $y$ into the denoiser, learn $s_\theta(x_t,t,y)\approx\nabla_x\log p_t(x\mid y)$ directly, e.g. via cross-attention on a caption embedding) — or **guidance**: combine an already-trained *unconditional* model with a classifier at sampling time, no regenerator retraining.
+How to steer a diffusion model toward $p(x\mid y)$ (image given caption/class/sketch) rather than the unconditional $p(x)$ ([[9.1.5-Conditional-Generation-notes]]). This is the diffusion-specific mechanics of the broader [[conditional-generation]] paradigm (why learn $p(x\mid y)$ at all, and how $y$ enters the network). Two routes: **train conditionally from scratch** (feed $y$ into the denoiser, learn $s_\theta(x_t,t,y)\approx\nabla_x\log p_t(x\mid y)$ directly, e.g. via cross-attention on a caption embedding) — or **guidance**: combine an already-trained *unconditional* model with a classifier at sampling time, no regenerator retraining.
 
 ## The Bayes'-rule trick
 

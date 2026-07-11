@@ -3,8 +3,8 @@ type: concept
 flagged-updated: true
 tags: [generative-models, foundations, cs236]
 created: 2026-07-05
-updated: 2026-07-05
-sources: ["[[cs236-lecture-01]]"]
+updated: 2026-07-11
+sources: ["[[cs236-lecture-01]]", "[[conditional-generation-chat-2026-07-11]]"]
 ---
 
 # Generative Models
@@ -32,4 +32,4 @@ Guiding motto (inverted Feynman): *"What I understand, I can create"* — sample
 
 No family supports all inference tasks efficiently — these trade-offs are the course's central narrative ([[cs236-lecture-01]]).
 
-A model is both a distribution (mathematical object) and a neural network (the machinery that parameterises it). See [[generative-vs-discriminative]] for the contrast with models of $p(Y \mid X)$ only.
+A model is both a distribution (mathematical object) and a neural network (the machinery that parameterises it). See [[generative-vs-discriminative]] for the contrast with models of $p(Y \mid X)$ only, and [[conditional-generation]] for how a *conditioned* generator $p(x\mid y)$ turns one shared model into a many-category (or text-driven) generator.

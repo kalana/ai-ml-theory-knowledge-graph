@@ -3,8 +3,8 @@ type: concept
 flagged-updated: true
 tags: [cs236, gans, generative-models]
 created: 2026-07-05
-updated: 2026-07-08
-sources: ["[[5.1.2-Generative-Adversarial-Networks-notes]]"]
+updated: 2026-07-11
+sources: ["[[5.1.2-Generative-Adversarial-Networks-notes]]", "[[conditional-generation-chat-2026-07-11]]"]
 ---
 
 # Generative Adversarial Networks (GANs)
@@ -43,4 +43,6 @@ Architectural freedom (no invertibility, no autoregressive ordering, no tractabl
 
 JSD was just *one* choice of divergence — see [[f-divergences]] for the general family and the f-GAN that trains against any of them, and [[wasserstein-gan]] for stepping outside the f-divergence family entirely to fix the vanishing-gradient problem on disjoint supports. [[bigan]] adds the missing $x\to z$ inference direction that GANs lack by construction.
 
-Related: [[two-sample-tests]], [[likelihood-vs-sample-quality]], [[f-divergences]], [[wasserstein-gan]], [[bigan]].
+A **conditional GAN** concatenates a condition $y$ into the generator (and discriminator) input, letting one adversarial model cover many categories — the GAN instance of the general [[conditional-generation]] paradigm.
+
+Related: [[two-sample-tests]], [[likelihood-vs-sample-quality]], [[f-divergences]], [[wasserstein-gan]], [[bigan]], [[conditional-generation]].

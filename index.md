@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-07-05
+updated: 2026-07-11
 
 ---
 
@@ -55,6 +55,7 @@ Catalog of every wiki page. Updated on every ingest.
 - [[diffusion-probability-flow-ode]] — predictor/corrector unification; deterministic ODE twin; exact likelihoods; SDE-vs-ODE trade-off
 - [[efficient-diffusion-sampling]] — DDIM, higher-order/parallel solvers, progressive distillation, consistency models, latent diffusion
 - [[diffusion-guidance]] — Bayes' rule + vanishing normaliser; classifier guidance; classifier-free guidance; guidance scale
+- [[conditional-generation]] — the $p(x\mid y)$ paradigm; one shared landscape, $y$ as selector; class-embedding vs caption cross-attention; $p(x)\to p(x\mid y)\to$ text; feature sharing = generalisation; cVAE/cGAN/guidance/EBM unification
 - [[causal-masking]] — the "no peeking" invariant unifying MADE, causal attention, and masked convolutions
 - [[self-attention]] — query/key/value soft lookup; causal mask; parallel training vs. sequential RNNs
 - [[kl-divergence-and-mle]] — forward KL = MLE = compression; mode-covering vs. mode-seeking; forward vs. reverse KL
@@ -92,7 +93,9 @@ Catalog of every wiki page. Updated on every ingest.
 
 ## Sources
 
-*(none yet — course notes are catalogued under Courses; raw files live in `raw/cs236/`)*
+- [[conditional-generation-chat-2026-07-11]] — chat walkthrough: why generative models learn $p(x\mid y)$ not $p(x)$; digested into [[conditional-generation]]
+
+*(course notes are catalogued under Courses; raw files live in `raw/cs236/`)*
 
 
 ## Courses
