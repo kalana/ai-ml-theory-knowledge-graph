@@ -33,7 +33,7 @@ $|\det A|$ is the volume of the parallelotope the unit hypercube maps to — the
 
 ## General nonlinear maps
 
-Replace the constant linear map with the **Jacobian** $J_f(\mathbf z)$ (the best local linear approximation, i.e. first-order Taylor expansion):
+Replace the constant linear map with the **[[math-jacobian|Jacobian]]** $J_f(\mathbf z)$ (the best local linear approximation, i.e. first-order Taylor expansion; its determinant is the local volume-change factor):
 
 $$p_{\mathbf X}(\mathbf x) = p_{\mathbf Z}(f^{-1}(\mathbf x))\left|\det J_{f^{-1}}(\mathbf x)\right| = \frac{p_{\mathbf Z}(\mathbf z)}{|\det J_f(\mathbf z)|}, \quad \mathbf z = f^{-1}(\mathbf x)$$
 
@@ -47,4 +47,4 @@ Because the map is invertible, every $x$ has exactly *one* corresponding $z$ —
 
 Requires $\dim(z)=\dim(x)$ (an invertible map can't change dimension) — flows trade compression for tractable likelihoods. Requires continuous data (the formula lives on derivatives); discrete data (text, pixel categories) has no differentiable invertible analogue, so flows don't apply without dequantisation tricks. The absolute value on the determinant exists because density can't be negative — orientation-reversing maps would otherwise produce a negative value; only the *size* of the volume change matters.
 
-Related: [[normalizing-flows]], [[variational-autoencoders]], [[latent-variable-models]].
+Related: [[math-jacobian]], [[normalizing-flows]], [[variational-autoencoders]], [[latent-variable-models]].

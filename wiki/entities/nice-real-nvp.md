@@ -9,7 +9,7 @@ sources: ["[[4.1.3-NICE-and-Real-NVP-notes]]"]
 
 # NICE and Real-NVP
 
-The **coupling layer** — the concrete invertible-with-cheap-Jacobian layer that [[normalizing-flows]] needs ([[4.1.3-NICE-and-Real-NVP-notes]]). Split $\mathbf z$ into a frozen block $\mathbf z_{1:d}$ and a transformed block $\mathbf z_{d+1:n}$; pass the first through unchanged, use it to condition an arbitrary neural network that reshapes the second.
+The **coupling layer** — the concrete invertible-with-cheap-[[math-jacobian|Jacobian]] layer that [[normalizing-flows]] needs ([[4.1.3-NICE-and-Real-NVP-notes]]). Split $\mathbf z$ into a frozen block $\mathbf z_{1:d}$ and a transformed block $\mathbf z_{d+1:n}$; pass the first through unchanged, use it to condition an arbitrary neural network that reshapes the second.
 
 ## NICE — additive coupling
 

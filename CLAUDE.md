@@ -22,6 +22,8 @@ wiki/                 # LLM-owned, graph-visible knowledge layer. Generated page
   concepts/           # Techniques, ideas, theory (shared by both tracks)
   courses/            # Per-course folders; pages are course-prefixed, e.g. courses/cs236/cs236-lecture-05.md
   projects/           # Active research projects — thoughts, hypotheses, progress; graph-visible
+    ideas/            # Not-yet-active research direction ideas (status: idea); one page per idea; graph-visible
+    research-project-ideas.md  # Listing/index page linking every idea in ideas/
   syntheses/          # Cross-cutting analyses, comparisons, evolving theses
   reading-status.md   # Dataview listing of sources by reading status
 index.md              # Content catalog — updated on every ingest
@@ -45,7 +47,9 @@ The single `-path:"raw"` clause covers everything under `raw/` — so **source s
 ## Conventions
 
 - Filenames: lowercase-kebab-case, `.md`.
+- **`math-` filename prefix for mathematical theory/definition pages.** Any concept page whose subject is a piece of prerequisite mathematics — a mathematical theory, definition, method, or notation (e.g. `math-jacobian`, `math-linear-algebra-foundations`, `math-notation-and-foundations`, `math-symbols-reference`) — MUST carry the `math-` prefix. This keeps the maths-foundations cluster grouped and unambiguous. When ingesting new maths, create/rename to the prefixed form and update all backlinks. ML/generative-modelling concepts that merely *use* maths (e.g. `change-of-variables`, `score-function`, `elbo`) stay unprefixed — the prefix marks pages that *are about the mathematics itself*. Only create a page for a concept that is actually relevant to this vault's tracks (AI/ML research + course notes); a topic sharing a name with a relevant one but otherwise unrelated (e.g. the Jacobi iterative method, a linear-system solver, vs the Jacobian matrix) should NOT get its own page — instead add a short "not to be confused with" note on the relevant page. When two genuinely distinct *and both relevant* concepts share a name, give each its own `math-` page and cross-link them with the same disambiguation.
 - Links: Obsidian wikilinks `[[like-this]]`. Cross-reference generously — the graph view is a feature.
+- **Figures / visualisations.** Generated figures (diagrams, plots) are saved as **SVG** in `raw/assets/` (graph-hidden via the `raw` filter) and embedded in wiki pages with Obsidian embed syntax `![[filename.svg]]`. Give SVGs a white/light background so they read on both light and dark Obsidian themes. Descriptive kebab-case filenames (e.g. `density-area-under-curve.svg`). Prefer a self-contained figure with a short plain-English caption in the prose right after the embed. Use figures where they genuinely aid comprehension of a formula or concept — not decoration.
 - Every wiki page starts with YAML frontmatter:
 
 ```yaml
@@ -73,12 +77,20 @@ flagged-updated: true   # set when the node is created or its content changes du
 - Project pages carry a lifecycle field:
 
 ```yaml
-status: active | paused | completed
+status: idea | active | paused | completed
 ```
 
 ### Projects
 
 `wiki/projects/` holds one page per active research project — goals, hypotheses, running thoughts, findings. Project pages are **graph-visible** and should link generously to the concepts, entities, and syntheses they build on; they are hubs connecting the concept map to actual work. During ingest, if new material is relevant to an `active` project, add a cross-link from the project page (and set `flagged-updated: true` on it). The human owns project content direction; the LLM maintains links and files new related material.
+
+### Project ideas
+
+`wiki/projects/ideas/` holds one page per **not-yet-active** research direction — a speculative idea worth remembering, distinct from an `active` project the human is actually pursuing. Idea pages use `type: project`, `status: idea`, and follow the same frontmatter as any project page. `wiki/projects/research-project-ideas.md` is a listing/index page that links every entry in `ideas/` with a one-line description — the entry point for browsing the backlog.
+
+Idea pages that originate from discussing an external paper or article (as opposed to the human's own from-scratch idea) must clearly separate three layers of provenance in the page body: (1) what the source material itself argued, (2) what the LLM explained/synthesized when discussing it, and (3) any additional idea, extension, or domain-specific angle (e.g. applying the argument to a different language) contributed on top. Keep these labeled and visually separated rather than blending them into one undifferentiated narrative — the human needs to be able to tell, later, which parts are load-bearing citations versus which are speculative extrapolation.
+
+When the human decides to actually pursue an idea, promote it: move the page from `wiki/projects/ideas/` to `wiki/projects/`, change `status` from `idea` to `active`, and remove its entry from `research-project-ideas.md` (or mark it promoted there).
 
 ### Reading status lifecycle
 

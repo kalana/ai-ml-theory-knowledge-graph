@@ -40,7 +40,7 @@ $$f(x+h) - f(x) \approx f'(x)\,h \quad \text{(for small } h\text{)}$$
 | small $h$ changes $x$ slightly | small learning rate $\eta$ changes $\theta$ slightly |
 | $f(x+h) \approx f(x) + f'(x)h$ | $\theta_{\text{new}} = \theta_{\text{old}} - \eta\nabla_\theta L(\theta)$ |
 
-Gradient descent is this linear-approximation idea turned into motion: look at the slope of the loss landscape, take a small step downhill. See [[monte-carlo-estimation]] for how this scales to stochastic mini-batch updates (SGD).
+Gradient descent is this linear-approximation idea turned into motion: look at the slope of the loss landscape, take a small step downhill. See [[monte-carlo-estimation]] for how this scales to stochastic mini-batch updates (SGD). The multivariable generalisation of "$f'(x)$ as the local linear approximation" — for a *vector-valued* map $f:\mathbb R^n\to\mathbb R^m$ — is the **[[math-jacobian|Jacobian matrix]]**, whose determinant measures how the map locally rescales volume (the engine of [[change-of-variables|change of variables]] and [[normalizing-flows|flows]]).
 
 ## Function signature notation
 
@@ -90,4 +90,4 @@ This notation is everywhere in probability, statistics, machine learning, and de
 
 The per-symbol pronunciation table (Greek letters, operators) and the prose notation glossary (`|` vs `||`, the $\phi$/$\theta$ convention, $\hat p$, posterior, variance/covariance, latent) now live in the dedicated lookup node **[[math-symbols-reference]]** — so all "what does this symbol mean and how do I say it" questions have one home. This page keeps the *worked explanations*; the reference keeps the *lookups*.
 
-Related: [[math-symbols-reference]], [[math-linear-algebra-foundations]], [[elbo]], [[f-divergences]], [[monte-carlo-estimation]], [[chain-rule-of-probability]], [[latent-variable-models]].
+Related: [[math-symbols-reference]], [[math-linear-algebra-foundations]], [[math-jacobian]], [[elbo]], [[f-divergences]], [[monte-carlo-estimation]], [[chain-rule-of-probability]], [[latent-variable-models]].

@@ -9,7 +9,7 @@ sources: ["[[cs236-lecture-01]]", "[[conditional-generation-chat-2026-07-11]]"]
 
 # Generative Models
 
-A **generative model** is a probability distribution $p_\theta(x)$ over a data space, learned to approximate an unknown true distribution $p_{\text{data}}$ from i.i.d. samples $\mathcal{D} = \{x^{(1)}, \ldots, x^{(N)}\}$. "Generative" because you can create new data by sampling $x_{\text{new}} \sim p_\theta$ ([[cs236-lecture-01]]).
+A **generative model** is a [[math-probability-distributions|probability distribution]] $p_\theta(x)$ over a data space, learned to approximate an unknown true distribution $p_{\text{data}}$ from i.i.d. samples $\mathcal{D} = \{x^{(1)}, \ldots, x^{(N)}\}$ — i.e. it is a scalable [[density-estimation|density estimator]]. "Generative" because you can create new data by sampling $x_{\text{new}} \sim p_\theta$ ([[cs236-lecture-01]]).
 
 Guiding motto (inverted Feynman): *"What I understand, I can create"* — sample quality is a tangible test of understanding.
 

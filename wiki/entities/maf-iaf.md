@@ -9,7 +9,7 @@ sources: ["[[4.1.4-Continuous-Autoregressive-Models-as-Flow-Models-notes]]"]
 
 # MAF and IAF (Autoregressive Flows)
 
-A continuous [[autoregressive-models|autoregressive model]] with Gaussian conditionals, $p_\theta(x_i\mid x_{<i}) = \mathcal N(x_i;\mu_i(x_{<i}), \exp(\alpha_i(x_{<i}))^2)$, sampled via the [[reparameterization-trick|reparameterisation]] shift-and-scale $x_i = \exp(\alpha_i)z_i + \mu_i$, **is already a [[normalizing-flows|normalizing flow]]** — same computation, new lens ([[4.1.4-Continuous-Autoregressive-Models-as-Flow-Models-notes]]). Its Jacobian is automatically lower-triangular (output $i$ depends only on $z_i$ and earlier outputs), giving the usual cheap determinant $\log|\det J| = \sum_i \alpha_i$.
+A continuous [[autoregressive-models|autoregressive model]] with Gaussian conditionals, $p_\theta(x_i\mid x_{<i}) = \mathcal N(x_i;\mu_i(x_{<i}), \exp(\alpha_i(x_{<i}))^2)$, sampled via the [[reparameterization-trick|reparameterisation]] shift-and-scale $x_i = \exp(\alpha_i)z_i + \mu_i$, **is already a [[normalizing-flows|normalizing flow]]** — same computation, new lens ([[4.1.4-Continuous-Autoregressive-Models-as-Flow-Models-notes]]). Its [[math-jacobian|Jacobian]] is automatically lower-triangular (output $i$ depends only on $z_i$ and earlier outputs), giving the usual cheap determinant $\log|\det J| = \sum_i \alpha_i$.
 
 ## The one design choice: what do the knobs read?
 

@@ -47,7 +47,7 @@ In words: transforming a stretched or summed vector is the same as stretching/su
 
 $$\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc, \qquad \begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.$$
 
-Plain reading: the **determinant** is the factor by which the map scales area/volume (the same volume-scaling that reappears as the Jacobian determinant in [[change-of-variables|change of variables]]); when it is zero the map squashes space flat and **no inverse exists**. The **inverse** undoes the map — and the formula blows up exactly when $ad-bc=0$.
+Plain reading: the **determinant** is the factor by which the map scales area/volume (the same volume-scaling that reappears as the [[math-jacobian|Jacobian determinant]] in [[change-of-variables|change of variables]]); when it is zero the map squashes space flat and **no inverse exists**. The **inverse** undoes the map — and the formula blows up exactly when $ad-bc=0$.
 
 ## Change of basis
 
@@ -85,4 +85,4 @@ $$\mathbf r_{i+1}=d\,\mathbf L\mathbf r_i+\frac{1-d}{n}.$$
 
 Plain reading: importance flows along links; iterating lets it settle into a steady-state ranking, and the $\frac{1-d}{n}$ term is a small uniform "teleport" that keeps the process from getting stuck.
 
-Related: [[math-notation-and-foundations]], [[math-symbols-reference]], [[change-of-variables]], [[gaussian-mixture-models]].
+Related: [[math-notation-and-foundations]], [[math-symbols-reference]], [[math-jacobian]], [[change-of-variables]], [[gaussian-mixture-models]].

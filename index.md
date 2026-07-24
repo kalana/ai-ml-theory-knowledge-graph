@@ -1,6 +1,6 @@
 ---
 type: index
-updated: 2026-07-11
+updated: 2026-07-22
 
 
 ---
@@ -18,6 +18,10 @@ Catalog of every wiki page. Updated on every ingest.
 - [[math-notation-and-foundations]] — maths *theory/intuition*: eigenvectors/eigenvalues, derivatives as linear approximation & gradient-descent analogy, function signatures, convexity/Jensen's inequality, reading the Normal distribution aloud
 - [[math-symbols-reference]] — the maths *lookup index*: every symbol with "how to read it aloud" (pronunciations) + meaning, grouped tables (algebra/logic/calculus/probability), Greek-letter guide, acronyms, and the prose notation glossary (φ/θ, `|` vs `‖`, p-hat, posterior, latent)
 - [[math-linear-algebra-foundations]] — linear-algebra mechanics: dot/inner product, projections, basis & span, matrices as maps, determinant/inverse, change of basis, orthonormal bases & Gram–Schmidt, eigen-decomposition, PageRank/power method
+- [[math-jacobian]] — the Jacobian matrix (all partial derivatives; best local linear map) & its determinant (local volume-change factor); the engine of change-of-variables and the central object of flows; polar-coordinate worked example; ties to score/probability-flow-ODE (includes a note disambiguating it from the unrelated Jacobi iterative method)
+- [[math-probability-distributions]] — what a probability distribution is: outcomes/sample space/events, PMF (dice/coin), normalisation, CDF, joint/marginal/conditional; discrete-vs-continuous; the foundational noun of the vault (with figures)
+- [[math-probability-density]] — the continuous PDF; density ≠ probability (height is a rate, can exceed 1; only area is capped at 1); area-under-curve = probability; histogram limit; Gaussian/uniform (with figures)
+- [[density-estimation]] — the task of recovering a density from samples: histogram → KDE, parametric vs non-parametric, curse of dimensionality, and how each generative-model family solves it (with figure); distinct from density-estimation-evaluation (the *scoring* page)
 - [[generative-models]] — what a generative model is; three pillars (representation, learning, inference); family taxonomy and trade-offs
 - [[curse-of-dimensionality]] — exponential state spaces, parameter-count progression, why structure is mandatory
 - [[chain-rule-of-probability]] — universal joint decomposition; no savings alone; foundation of autoregressive models
@@ -108,6 +112,7 @@ Source summary pages live in `raw/sources/` and are **graph-hidden** (linkable, 
 - [[xcs236-ta-notes-score-diffusion-2026-07-11]] — TA practical study notes (score & diffusion); net-new: [[diffusion-inpainting]], the DDPM↔DDIM $\eta$ continuum
 - [[mml-table-of-symbols-2026-07-11]] — MML Table of Symbols & Acronyms (pasted image); digested into [[math-symbols-reference]]
 - [[mml-linear-algebra-formula-sheet-2026-07-11]] — MML linear-algebra formula sheet; digested into [[math-linear-algebra-foundations]]
+- [[basque-first-llm-eichler-2026]] — position paper proposing training-language curriculum order (Basque-first vs. English-first pretraining) as an unexplored axis of representational geometry; source for [[sinhala-first-llm-pretraining]]
 
 
 ## Courses
@@ -127,7 +132,12 @@ Source summary pages live in `raw/sources/` and are **graph-hidden** (linkable, 
 
 ## Projects
 
-*(none yet)*
+*(no active projects yet)*
+
+### Project ideas
+
+- [[research-project-ideas]] — backlog listing of not-yet-active research directions
+  - [[sinhala-first-llm-pretraining]] — would Sinhala-first pretraining (vs. fine-tuning an English-first model with Sinhala) produce a differently-structured representation of argument structure/reasoning, per the Basque First hypothesis?
 
 ## Syntheses
 

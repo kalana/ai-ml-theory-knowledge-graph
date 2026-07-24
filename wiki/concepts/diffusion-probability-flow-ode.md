@@ -27,7 +27,7 @@ ODE solutions are unique (Picard–Lindelöf) so trajectories never cross — ea
 
 $$\log p_\theta(x_0) = \log\pi(x_T) + \int_0^T \nabla_x\cdot v(x_t,t)\,dt,$$
 
-where $v=f-\tfrac12g^2 s_\theta$ and $\nabla_x\cdot v=\mathrm{Tr}(\partial v/\partial x)$ is the divergence — the continuous analogue of $\log|\det \partial z/\partial x|$, using a cheap *trace* (Hutchinson-estimable) instead of a full determinant. **This is the one thing a plain ELBO could never give: exact likelihood**, computed post-hoc from the same trained score, no retraining.
+where $v=f-\tfrac12g^2 s_\theta$ and $\nabla_x\cdot v=\mathrm{Tr}(\partial v/\partial x)$ is the divergence (the trace of the drift's [[math-jacobian|Jacobian]]) — the continuous analogue of $\log|\det \partial z/\partial x|$, using a cheap *trace* (Hutchinson-estimable) instead of a full determinant. **This is the one thing a plain ELBO could never give: exact likelihood**, computed post-hoc from the same trained score, no retraining.
 
 ## Trained by score matching, yet state-of-the-art likelihoods — why that's not a miracle
 

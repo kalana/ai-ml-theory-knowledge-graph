@@ -33,7 +33,7 @@ Understand one layer's determinant and you understand the whole stack's.
 
 ## The speed problem — the triangular fix
 
-A general $n\times n$ Jacobian determinant costs $O(n^3)$ — hopeless for image-sized $n$. The fix: wire each layer so output $i$ depends only on inputs up to $i$ in some fixed ordering (an **autoregressive dependency structure**). This zeros every entry above the diagonal, making the Jacobian triangular, whose determinant is just the product of the diagonal — $O(n)$. This is the same "depend only on what came before" idea as [[autoregressive-models|autoregressive models]], now reused to make a *determinant* cheap rather than a *likelihood factorisation* — the reason several autoregressive models turn out to be flows in disguise (see [[maf-iaf]]).
+A general $n\times n$ [[math-jacobian|Jacobian]] determinant costs $O(n^3)$ — hopeless for image-sized $n$. The fix: wire each layer so output $i$ depends only on inputs up to $i$ in some fixed ordering (an **autoregressive dependency structure**). This zeros every entry above the diagonal, making the Jacobian triangular, whose determinant is just the product of the diagonal — $O(n)$. This is the same "depend only on what came before" idea as [[autoregressive-models|autoregressive models]], now reused to make a *determinant* cheap rather than a *likelihood factorisation* — the reason several autoregressive models turn out to be flows in disguise (see [[maf-iaf]]).
 
 Every flow architecture (NICE, RealNVP — see [[nice-real-nvp]] — MAF, IAF, Glow, MintNet) is a different way of engineering an invertible layer with a cheap, triangular-or-diagonal Jacobian.
 
@@ -41,4 +41,4 @@ Every flow architecture (NICE, RealNVP — see [[nice-real-nvp]] — MAF, IAF, G
 
 **To VAEs:** a flow is the limiting case of a VAE whose decoder has collapsed to a deterministic invertible map (a Dirac $\delta(x-f_\theta(z))$) — the ELBO becomes not just tight but exactly equal, at the cost of losing compression. **To diffusion models:** read as a continuous-time, infinitely-deep flow via the probability-flow ODE, giving exact diffusion likelihoods (Module 8+).
 
-Related: [[change-of-variables]], [[nice-real-nvp]], [[maf-iaf]], [[variational-autoencoders]], [[autoregressive-models]].
+Related: [[change-of-variables]], [[math-jacobian]], [[nice-real-nvp]], [[maf-iaf]], [[variational-autoencoders]], [[autoregressive-models]].
